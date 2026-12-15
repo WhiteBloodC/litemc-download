@@ -193,8 +193,7 @@ footer{margin-top:90px;border-top:1px solid #dfe5d650;padding:34px 0 44px;font-s
       latest:'最新版本', langLabel:'EN', title:'下载 LiteMC — Minecraft. Made simple.'
     }
   };
-  var lang = localStorage.getItem('litemc-lang') ||
-    ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  var lang = new URLSearchParams(window.location.search).get('lang') === 'zh' ? 'zh' : 'en';
   var versionTag = 'beta25', versionDate = '2026-11-17';
   function renderVersion(){
     document.getElementById('versionLine').innerHTML =
@@ -217,7 +216,6 @@ footer{margin-top:90px;border-top:1px solid #dfe5d650;padding:34px 0 44px;font-s
   }
   document.getElementById('langToggle').addEventListener('click', function(){
     lang = lang === 'zh' ? 'en' : 'zh';
-    localStorage.setItem('litemc-lang', lang);
     applyLang();
   });
   applyLang();
