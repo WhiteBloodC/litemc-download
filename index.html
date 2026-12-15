@@ -52,6 +52,21 @@ h1{font-size:clamp(46px,6.1vw,81px);line-height:1.075;font-weight:600;letter-spa
 footer{margin-top:90px;border-top:1px solid #dfe5d650;padding:34px 0 44px;font-size:12px;color:#93a189}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .foot a:hover{color:#233923}
+
+.lang-toggle{padding:8px 0;border:0;background:transparent;font-size:11px;color:#64715a;display:flex;gap:6px;align-items:center}
+.lang-toggle:hover{color:#233923}
+.modal-overlay{position:fixed;inset:0;z-index:60;background:#25312633;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal{background:#fbfcf9f2;border:1px solid #ffffff;border-radius:26px;box-shadow:0 40px 90px #25312633;max-width:400px;width:100%;padding:34px 32px 26px;text-align:center;transform:scale(.96) translateY(8px);transition:transform .3s var(--ease)}
+.modal-overlay.open .modal{transform:none}
+.modal-icon{width:56px;height:56px;margin:0 auto 18px;border-radius:16px;background:#eef2e7;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--deep)}
+.modal h3{margin:0 0 12px;font-size:20px;letter-spacing:-.6px;font-weight:650}
+.modal p{margin:0 0 8px;font-size:13.5px;color:#687460;line-height:1.75}
+.modal p b{color:#31573c}
+.modal-actions{display:flex;gap:10px;margin-top:26px}
+.modal-actions .btn{flex:1;justify-content:center;padding:13px 10px}
+.btn.secondary{background:#e9eee1;color:#31573c}
+.btn.secondary:hover{background:#dde6d0}
 @media(max-width:720px){.wrap{width:calc(100% - 40px)}.nav-links{display:none}.cards,.step-grid{grid-template-columns:1fr}h1{letter-spacing:-2.6px}.hero{padding-top:52px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -64,62 +79,149 @@ footer{margin-top:90px;border-top:1px solid #dfe5d650;padding:34px 0 44px;font-s
       LiteMC
     </a>
     <nav class="nav-links">
-      <a href="https://litemc.org/">Overview</a>
+      <a href="https://litemc.org/" data-i18n="overview">Overview</a>
       <a href="https://crashmd.litemc.org/">CrashMD</a>
-      <a href="https://github.com/WhiteBloodC/LiteMC-Release/releases">All releases</a>
+      <a href="https://github.com/WhiteBloodC/LiteMC-Release/releases" data-i18n="allReleases">All releases</a>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language"><span aria-hidden="true">◎</span><span id="langLabel">中文</span></button>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero">
-    <p class="eyebrow"><span class="live-dot"></span> Download LiteMC</p>
-    <h1>Get LiteMC.<br><span class="muted-heading">Ready to play?</span></h1>
-    <p class="hero-description">Your Minecraft Java launcher. Versions, mods, and shaders, managed in one place. By Jayon Workshop.</p>
+    <p class="eyebrow"><span class="live-dot"></span> <span data-i18n="eyebrow">Download LiteMC</span></p>
+    <h1><span data-i18n="h1a">Download LiteMC.</span><br><span class="muted-heading" data-i18n="h1b">Pick your system.</span></h1>
+    <p class="hero-description" data-i18n="heroDesc">A Minecraft Java launcher by Jayon Workshop. Versions, mods and shaders in one window.</p>
     <p class="version-line" id="versionLine">Latest version <b>beta25</b> · 2026-11-17</p>
   </section>
 
   <section class="cards" aria-label="Choose your system">
     <article class="card" id="cardWin" tabindex="0" role="button" aria-label="Download LiteMC for Windows">
-      <span class="badge">For your system</span>
+      <span class="badge" data-i18n="forSystem">For your system</span>
       <div class="os-icon" aria-hidden="true">⊞</div>
       <h2>Windows</h2>
-      <p>One EXE. Extract and open, with Java detection and WebView2 ready. No Python install needed.</p>
-      <a class="btn" id="btnWin" href="https://github.com/WhiteBloodC/LiteMC-Release/releases/download/beta25/LiteMC-win-beta25.zip">Download for Windows ↓</a>
+      <p data-i18n="winDesc">A single .exe in the zip. Unzip it anywhere and run it — it finds your Java for you, no Python needed.</p>
+      <a class="btn" id="btnWin" href="https://github.com/WhiteBloodC/LiteMC-Release/releases/download/beta25/LiteMC-win-beta25.zip"><span data-i18n="winBtn">Download for Windows</span> ↓</a>
       <div class="file-meta" id="metaWin">LiteMC-win-beta25.zip · 45.7 MB</div>
     </article>
     <article class="card" id="cardMac" tabindex="0" role="button" aria-label="Download LiteMC for macOS">
-      <span class="badge">For your system</span>
+      <span class="badge" data-i18n="forSystem">For your system</span>
       <div class="os-icon" aria-hidden="true">⌘</div>
       <h2>macOS</h2>
-      <p>Universal2 build for Apple silicon and Intel. Extract, open, and choose your Java runtime.</p>
-      <a class="btn" id="btnMac" href="https://github.com/WhiteBloodC/LiteMC-Release/releases/download/beta25/LiteMC-macOS-beta25.zip">Download for macOS ↓</a>
+      <p data-i18n="macDesc">Universal build, Apple silicon and Intel. Unzip, move it to Applications, pick a Java runtime on first launch.</p>
+      <a class="btn" id="btnMac" href="https://github.com/WhiteBloodC/LiteMC-Release/releases/download/beta25/LiteMC-macOS-beta25.zip"><span data-i18n="macBtn">Download for macOS</span> ↓</a>
       <div class="file-meta" id="metaMac">LiteMC-macOS-beta25.zip · 56.1 MB</div>
     </article>
   </section>
 
   <section class="steps">
-    <h3>After downloading</h3>
+    <h3 data-i18n="afterTitle">Installing</h3>
     <div class="step-grid">
-      <div class="step"><span class="num">01</span><h4>Extract the zip</h4><p>Unzip anywhere you like. Your game folders stay where you choose them.</p></div>
-      <div class="step"><span class="num">02</span><h4>Open LiteMC</h4><p>Java is required to run Minecraft. LiteMC finds usable 64-bit Java on your computer automatically.</p></div>
-      <div class="step"><span class="num">03</span><h4>Sign in and play</h4><p>Use a Microsoft account or an offline nickname. Vanilla or modded, your choice.</p></div>
+      <div class="step"><span class="num">01</span><h4 data-i18n="s1t">Unzip it</h4><p data-i18n="s1p">Put the folder wherever you keep your games. Nothing gets installed system-wide.</p></div>
+      <div class="step"><span class="num">02</span><h4 data-i18n="s2t">Open LiteMC</h4><p data-i18n="s2p">Minecraft needs Java. LiteMC looks for a 64-bit Java on your machine and lets you pick which one to use.</p></div>
+      <div class="step"><span class="num">03</span><h4 data-i18n="s3t">Sign in</h4><p data-i18n="s3p">Microsoft account, or just a nickname for offline play.</p></div>
     </div>
   </section>
 
-  <p class="older">Looking for an older build? <a href="https://github.com/WhiteBloodC/LiteMC-Release/releases">Browse all releases on GitHub ↗</a></p>
+  <p class="older"><a href="https://github.com/WhiteBloodC/LiteMC-Release/releases" data-i18n="olderLink">Older versions are on GitHub ↗</a></p>
 </main>
+
+
+<div class="modal-overlay" id="macModal" role="dialog" aria-modal="true" aria-labelledby="macModalTitle" hidden>
+  <div class="modal">
+    <div class="modal-icon" aria-hidden="true">⌘</div>
+    <h3 id="macModalTitle" data-i18n="modalTitle">One extra step on macOS</h3>
+    <p data-i18n-html="modalBody">LiteMC isn't code-signed yet, so macOS will block the first launch. After installing, open your <b>Applications</b> folder, <b>right-click LiteMC</b> and choose <b>Open</b> — you only need to do this once.</p>
+    <div class="modal-actions">
+      <button class="btn secondary" id="macCancel" type="button" data-i18n="modalCancel">Cancel</button>
+      <a class="btn" id="macDownload" href="https://github.com/WhiteBloodC/LiteMC-Release/releases/download/beta25/LiteMC-macOS-beta25.zip"><span data-i18n="modalDownload">Download anyway</span> ↓</a>
+    </div>
+  </div>
+</div>
 
 <footer>
   <div class="wrap foot">
-    <span>LiteMC — Minecraft. Made simple. A project by Jayon Workshop.</span>
-    <span>An independent launcher. Not affiliated with Mojang or Microsoft.</span>
+    <span data-i18n="foot1">LiteMC — Minecraft. Made simple. A project by Jayon Workshop.</span>
+    <span data-i18n="foot2">An independent launcher. Not affiliated with Mojang or Microsoft.</span>
     <a href="mailto:jayonwang08@gmail.com">jayonwang08@gmail.com ↗</a>
   </div>
 </footer>
 
 <script>
 (function(){
+  var I18N = {
+    en: {
+      overview:'Overview', allReleases:'All releases', eyebrow:'Download LiteMC',
+      h1a:'Download LiteMC.', h1b:'Pick your system.',
+      heroDesc:'A Minecraft Java launcher by Jayon Workshop. Versions, mods and shaders in one window.',
+      forSystem:'For your system',
+      winDesc:'A single .exe in the zip. Unzip it anywhere and run it — it finds your Java for you, no Python needed.',
+      winBtn:'Download for Windows',
+      macDesc:'Universal build, Apple silicon and Intel. Unzip, move it to Applications, pick a Java runtime on first launch.',
+      macBtn:'Download for macOS',
+      afterTitle:'Installing',
+      s1t:'Unzip it', s1p:'Put the folder wherever you keep your games. Nothing gets installed system-wide.',
+      s2t:'Open LiteMC', s2p:'Minecraft needs Java. LiteMC looks for a 64-bit Java on your machine and lets you pick which one to use.',
+      s3t:'Sign in', s3p:'Microsoft account, or just a nickname for offline play.',
+      olderLink:'Older versions are on GitHub ↗',
+      foot1:'LiteMC — Minecraft. Made simple. A project by Jayon Workshop.',
+      foot2:'An independent launcher. Not affiliated with Mojang or Microsoft.',
+      modalTitle:'One extra step on macOS',
+      modalBody:"LiteMC isn't code-signed yet, so macOS will block the first launch. After installing, open your <b>Applications</b> folder, <b>right-click LiteMC</b> and choose <b>Open</b> — you only need to do this once.",
+      modalCancel:'Cancel', modalDownload:'Download anyway',
+      latest:'Latest version', langLabel:'中文', title:'Download LiteMC — Minecraft. Made simple.'
+    },
+    zh: {
+      overview:'概览', allReleases:'全部版本', eyebrow:'下载 LiteMC',
+      h1a:'下载 LiteMC。', h1b:'选你的系统。',
+      heroDesc:'Jayon Workshop 做的 Minecraft Java 启动器。版本、模组、光影都在一个窗口里管。',
+      forSystem:'适合你的系统',
+      winDesc:'压缩包里就一个 .exe，解压到任意位置直接运行。Java 它自己找，不用装 Python。',
+      winBtn:'下载 Windows 版',
+      macDesc:'通用构建，Apple 芯片和 Intel 都能跑。解压后拖进「应用程序」，首次打开时选一下 Java。',
+      macBtn:'下载 macOS 版',
+      afterTitle:'安装',
+      s1t:'解压', s1p:'文件夹放哪都行，不往系统里装东西。',
+      s2t:'打开 LiteMC', s2p:'Minecraft 需要 Java。LiteMC 会找电脑上的 64 位 Java，让你选一个用。',
+      s3t:'登录', s3p:'Microsoft 账号，或者填个昵称离线玩。',
+      olderLink:'旧版本在 GitHub 上 ↗',
+      foot1:'LiteMC — Minecraft. Made simple. Jayon Workshop 出品。',
+      foot2:'独立启动器，与 Mojang 或 Microsoft 无关。',
+      modalTitle:'macOS 多一步',
+      modalBody:'LiteMC 还没有代码签名，macOS 会拦截首次启动。安装后打开「<b>应用程序</b>」文件夹，<b>右键点击 LiteMC</b>，选择「<b>打开</b>」即可——只需做这一次。',
+      modalCancel:'取消', modalDownload:'仍然下载',
+      latest:'最新版本', langLabel:'EN', title:'下载 LiteMC — Minecraft. Made simple.'
+    }
+  };
+  var lang = localStorage.getItem('litemc-lang') ||
+    ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  var versionTag = 'beta25', versionDate = '2026-11-17';
+  function renderVersion(){
+    document.getElementById('versionLine').innerHTML =
+      I18N[lang].latest + ' <b>' + versionTag + '</b>' + (versionDate ? ' · ' + versionDate : '');
+  }
+  function applyLang(){
+    var dict = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.title = dict.title;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-html');
+      if (dict[k]) el.innerHTML = dict[k];
+    });
+    document.getElementById('langLabel').textContent = dict.langLabel;
+    renderVersion();
+  }
+  document.getElementById('langToggle').addEventListener('click', function(){
+    lang = lang === 'zh' ? 'en' : 'zh';
+    localStorage.setItem('litemc-lang', lang);
+    applyLang();
+  });
+  applyLang();
+
   var ua = navigator.platform || navigator.userAgent;
   var isMac = /Mac|iPhone|iPad/.test(ua);
   var isWin = /Win/.test(ua);
@@ -128,23 +230,51 @@ footer{margin-top:90px;border-top:1px solid #dfe5d650;padding:34px 0 44px;font-s
   if (isMac){ cardMac.classList.add('recommended','selected'); }
   if (isWin){ cardWin.classList.add('recommended','selected'); }
 
-  // Whole card is clickable: choose a system, then jump to its download.
-  function wire(card, btnId){
-    card.addEventListener('click', function(e){
-      cardWin.classList.remove('selected'); cardMac.classList.remove('selected');
-      card.classList.add('selected');
-      if (e.target.closest('a')) return; // the button link itself handles it
-      window.location.href = document.getElementById(btnId).href;
-    });
-    card.addEventListener('keydown', function(e){
-      if (e.key === 'Enter' || e.key === ' '){
-        e.preventDefault();
-        window.location.href = document.getElementById(btnId).href;
-      }
-    });
+  // macOS: unsigned-app notice first, then jump to the download.
+  var modal = document.getElementById('macModal');
+  function openModal(){
+    document.getElementById('macDownload').href = document.getElementById('btnMac').href;
+    modal.hidden = false;
+    requestAnimationFrame(function(){ modal.classList.add('open'); });
+    document.getElementById('macDownload').focus();
   }
-  wire(cardWin, 'btnWin');
-  wire(cardMac, 'btnMac');
+  function closeModal(){
+    modal.classList.remove('open');
+    setTimeout(function(){ modal.hidden = true; }, 260);
+  }
+  document.getElementById('macCancel').addEventListener('click', closeModal);
+  document.getElementById('macDownload').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  function select(card){
+    cardWin.classList.remove('selected'); cardMac.classList.remove('selected');
+    card.classList.add('selected');
+  }
+  cardWin.addEventListener('click', function(e){
+    select(cardWin);
+    if (e.target.closest('a')) return;
+    window.location.href = document.getElementById('btnWin').href;
+  });
+  cardWin.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      window.location.href = document.getElementById('btnWin').href;
+    }
+  });
+  cardMac.addEventListener('click', function(e){
+    select(cardMac);
+    e.preventDefault();
+    openModal();
+  });
+  cardMac.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      openModal();
+    }
+  });
 
   // Refresh to the newest release automatically; fall back to the links above.
   fetch('https://api.github.com/repos/WhiteBloodC/LiteMC-Release/releases?per_page=1')
@@ -166,9 +296,9 @@ footer{margin-top:90px;border-top:1px solid #dfe5d650;padding:34px 0 44px;font-s
         document.getElementById('btnMac').href = mac.browser_download_url;
         document.getElementById('metaMac').textContent = mac.name + ' · ' + mb(mac.size);
       }
-      var date = (rel.published_at || '').slice(0,10);
-      document.getElementById('versionLine').innerHTML =
-        'Latest version <b>' + rel.tag_name + '</b>' + (date ? ' · ' + date : '');
+      versionTag = rel.tag_name;
+      versionDate = (rel.published_at || '').slice(0,10);
+      renderVersion();
     })
     .catch(function(){});
 })();
