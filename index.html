@@ -49,6 +49,8 @@ h1{font-size:clamp(46px,6.1vw,81px);line-height:1.075;font-weight:600;letter-spa
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--deep);color:#f4f8f0;border:0;border-radius:30px;padding:14px 26px;font-size:13px;font-weight:600;transition:background .2s,transform .2s}
 .btn:hover{background:#26452f;transform:translateY(-1px)}
 .file-meta{font-size:11px;color:#93a189;margin-top:14px;word-break:break-all}
+.mirror{font-size:12px;margin-top:8px}
+.mirror a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .steps{max-width:820px;margin:64px auto 0;text-align:left}
 .steps h3{font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:#7e8d74;margin:0 0 20px;text-align:center}
 .step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -114,6 +116,7 @@ footer{margin-top:90px;border-top:1px solid #dfe5d650;padding:34px 0 44px;font-s
       <p data-i18n="winDesc">A single .exe in the zip. Unzip it anywhere and run it — it finds your Java for you, no Python needed.</p>
       <a class="btn" id="btnWin" href="https://github.com/WhiteBloodC/LiteMC-Release/releases/download/beta25/LiteMC-win-beta25.zip"><span data-i18n="winBtn">Download for Windows</span> ↓</a>
       <div class="file-meta" id="metaWin">LiteMC-win-beta25.zip · 45.7 MB</div>
+      <div class="mirror"><a href="https://files.litemc.org/LiteMC-win-beta25.zip" data-i18n="mirrorLink">Mirror download</a></div>
     </article>
     <article class="card" id="cardMac" tabindex="0" role="button" aria-label="Download LiteMC for macOS">
       <span class="badge" data-i18n="forSystem">For your system</span>
@@ -122,6 +125,7 @@ footer{margin-top:90px;border-top:1px solid #dfe5d650;padding:34px 0 44px;font-s
       <p data-i18n="macDesc">Universal build, Apple silicon and Intel. Unzip, move it to Applications, pick a Java runtime on first launch.</p>
       <a class="btn" id="btnMac" href="https://github.com/WhiteBloodC/LiteMC-Release/releases/download/beta25/LiteMC-macOS-beta25.zip"><span data-i18n="macBtn">Download for macOS</span> ↓</a>
       <div class="file-meta" id="metaMac">LiteMC-macOS-beta25.zip · 56.1 MB</div>
+      <div class="mirror"><a href="https://files.litemc.org/LiteMC-macOS-beta25.zip" data-i18n="mirrorLink">Mirror download</a></div>
     </article>
   </section>
 
@@ -168,6 +172,7 @@ footer{margin-top:90px;border-top:1px solid #dfe5d650;padding:34px 0 44px;font-s
       forSystem:'For your system',
       winDesc:'A single .exe in the zip. Unzip it anywhere and run it — it finds your Java for you, no Python needed.',
       winBtn:'Download for Windows',
+      mirrorLink:'Mirror download',
       macDesc:'Universal build, Apple silicon and Intel. Unzip, move it to Applications, pick a Java runtime on first launch.',
       macBtn:'Download for macOS',
       afterTitle:'Installing',
@@ -189,6 +194,7 @@ footer{margin-top:90px;border-top:1px solid #dfe5d650;padding:34px 0 44px;font-s
       forSystem:'适合你的系统',
       winDesc:'压缩包里就一个 .exe，解压到任意位置直接运行。Java 它自己找，不用装 Python。',
       winBtn:'下载 Windows 版',
+      mirrorLink:'镜像下载',
       macDesc:'通用构建，Apple 芯片和 Intel 都能跑。解压后拖进「应用程序」，首次打开时选一下 Java。',
       macBtn:'下载 macOS 版',
       afterTitle:'安装',
